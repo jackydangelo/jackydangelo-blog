@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+        env:
+          PATH_PREFIX: /jackydangelo-blog/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
