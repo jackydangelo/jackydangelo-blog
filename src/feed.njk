@@ -6,24 +6,24 @@
 }
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:base="{{ absoluteUrl(site.url) }}/">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="{{ '/' | url | urlAssoluto(site.url) }}">
   <title>{{ site.title }}</title>
   <subtitle>{{ site.description }}</subtitle>
-  <link href="{{ '/feed.xml' | url | absoluteUrl(site.url) }}" rel="self"/>
-  <link href="{{ '/' | url | absoluteUrl(site.url) }}"/>
-  <updated>{{ collections.scritti | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
-  <id>{{ '/' | url | absoluteUrl(site.url) }}</id>
+  <link href="{{ '/feed.xml' | url | urlAssoluto(site.url) }}" rel="self"/>
+  <link href="{{ '/' | url | urlAssoluto(site.url) }}"/>
+  <updated>{{ collections.scritti | ultimaData }}</updated>
+  <id>{{ '/' | url | urlAssoluto(site.url) }}</id>
   <author>
     <name>{{ site.title }}</name>
   </author>
   {%- for voce in collections.scritti %}
-  {%- set urlAssoluto %}{{ voce.url | url | absoluteUrl(site.url) }}{% endset %}
+  {%- set indirizzo %}{{ voce.url | url | urlAssoluto(site.url) }}{% endset %}
   <entry>
     <title>{{ voce.data.title }}</title>
-    <link href="{{ urlAssoluto }}"/>
-    <updated>{{ voce.date | dateToRfc3339 }}</updated>
-    <id>{{ urlAssoluto }}</id>
-    <content xml:lang="{{ site.lang }}" type="html">{{ voce.templateContent | htmlToAbsoluteUrls(urlAssoluto) }}</content>
+    <link href="{{ indirizzo }}"/>
+    <updated>{{ voce.date | dataRfc3339 }}</updated>
+    <id>{{ indirizzo }}</id>
+    <content xml:lang="{{ site.lang }}" type="html">{{ voce.templateContent | htmlAssoluto(indirizzo) }}</content>
   </entry>
   {%- endfor %}
 </feed>
