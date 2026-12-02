@@ -1,13 +1,9 @@
-import pluginRss from "@11ty/eleventy-plugin-rss";
-
 const formatoData = (opzioni) => {
   const fmt = new Intl.DateTimeFormat("it-IT", { ...opzioni, timeZone: "UTC" });
   return (data) => fmt.format(new Date(data));
 };
 
 export default function (eleventyConfig) {
-  eleventyConfig.addPlugin(pluginRss);
-
   // Tutte le pagine usano lo stesso layout, salvo diversa indicazione.
   eleventyConfig.addGlobalData("layout", "base.njk");
 
@@ -17,6 +13,28 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dataIt", formatoData({ dateStyle: "medium" }));
   eleventyConfig.addFilter("dataIso", (data) =>
     new Date(data).toISOString().slice(0, 10)
+  );
+
+  // Filtri per il feed RSS (Atom)
+  eleventyConfig.addFilter("urlAssoluto", (percorso, base) =>
+    new URL(percorso, base).href
+  );
+  eleventyConfig.addFilter("dataRfc3339", (data) =>
+    new Date(data).toISOString()
+  );
+  eleventyConfig.addFilter("ultimaData", (voci) =>
+    new Date(
+      voci.length ? Math.max(...voci.map((v) => v.date)) : Date.now()
+    ).toISOString()
+  );
+  eleventyConfig.addFilter("htmlAssoluto", (html, base) =>
+    (html || "").replace(/(href|src)="([^"]*)"/g, (tutto, attr, valore) => {
+      try {
+        return `${attr}="${new URL(valore, base).href}"`;
+      } catch {
+        return tutto;
+      }
+    })
   );
 
   // Collezioni: dalla più recente alla più vecchia. Le bozze (draft: true)
