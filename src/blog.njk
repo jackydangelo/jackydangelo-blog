@@ -1,0 +1,12 @@
+---
+title: Blog
+---
+{%- if collections.blog.length %}
+<ul class="lista">
+  {%- for voce in collections.blog %}
+  <li><time datetime="{{ voce.date | dataIso }}">{{ voce.date | dataIt }}</time> <a href="{{ voce.url | url }}">{{ voce.data.title }}</a></li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p>Ancora niente qui.</p>
+{%- endif %}

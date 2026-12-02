@@ -1,0 +1,16 @@
+export default {
+  title: "Giacomo",
+  description: "Sito personale di Giacomo.",
+  lang: "it",
+  url: "https://jackydangelo.github.io",
+  github: "https://github.com/jackydangelo",
+  menu: [
+    { nome: "home", url: "/" },
+    { nome: "blog", url: "/blog/" },
+    { nome: "essay", url: "/essay/" },
+    { nome: "guest post", url: "/guest-post/" },
+    { nome: "progetti personali", url: "/progetti-personali/" },
+    { nome: "newsletter", url: "https://example.com/newsletter", esterno: true },
+    { nome: "about", url: "/about/" },
+  ],
+};

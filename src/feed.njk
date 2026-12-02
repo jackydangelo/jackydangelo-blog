@@ -1,0 +1,29 @@
+---json
+{
+  "permalink": "feed.xml",
+  "layout": false,
+  "eleventyExcludeFromCollections": true
+}
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="{{ absoluteUrl(site.url) }}/">
+  <title>{{ site.title }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ '/feed.xml' | url | absoluteUrl(site.url) }}" rel="self"/>
+  <link href="{{ '/' | url | absoluteUrl(site.url) }}"/>
+  <updated>{{ collections.scritti | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <id>{{ '/' | url | absoluteUrl(site.url) }}</id>
+  <author>
+    <name>{{ site.title }}</name>
+  </author>
+  {%- for voce in collections.scritti %}
+  {%- set urlAssoluto %}{{ voce.url | url | absoluteUrl(site.url) }}{% endset %}
+  <entry>
+    <title>{{ voce.data.title }}</title>
+    <link href="{{ urlAssoluto }}"/>
+    <updated>{{ voce.date | dateToRfc3339 }}</updated>
+    <id>{{ urlAssoluto }}</id>
+    <content xml:lang="{{ site.lang }}" type="html">{{ voce.templateContent | htmlToAbsoluteUrls(urlAssoluto) }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

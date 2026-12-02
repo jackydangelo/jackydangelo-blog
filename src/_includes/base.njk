@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and page.url != "/" %}{{ title }} – {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | url }}">
+</head>
+<body>
+  <div class="sito">
+    <header>
+      <nav aria-label="Principale">
+        {%- for voce in site.menu %}
+        {%- if voce.esterno %}
+        <a href="{{ voce.url }}" rel="noopener">{{ voce.nome }}</a>
+        {%- else %}
+        <a href="{{ voce.url | url }}"{% if page.url == voce.url or (voce.url != "/" and page.url.startsWith(voce.url)) %} aria-current="page"{% endif %}>{{ voce.nome }}</a>
+        {%- endif %}
+        {%- endfor %}
+      </nav>
+    </header>
+    <main>
+      <article>
+        {%- if title %}
+        <h1>{{ title }}</h1>
+        {%- endif %}
+        {%- if date %}
+        <p class="data"><time datetime="{{ date | dataIso }}">{{ date | dataIt }}</time></p>
+        {%- endif %}
+        {{ content | safe }}
+      </article>
+    </main>
+    <footer>
+      <a href="{{ '/feed.xml' | url }}">RSS</a>
+      <a href="{{ site.github }}" rel="noopener">GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>

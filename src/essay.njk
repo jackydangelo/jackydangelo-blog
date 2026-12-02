@@ -1,0 +1,12 @@
+---
+title: Essay
+---
+{%- if collections.essay.length %}
+<ul class="lista">
+  {%- for voce in collections.essay %}
+  <li><time datetime="{{ voce.date | dataIso }}">{{ voce.date | dataIt }}</time> <a href="{{ voce.url | url }}">{{ voce.data.title }}</a></li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p>Ancora niente qui.</p>
+{%- endif %}
