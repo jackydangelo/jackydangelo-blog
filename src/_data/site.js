@@ -1,5 +1,5 @@
 export default {
-  title: "Giacomo",
+  title: "Giacomo D'angelo",
   description: "Sito personale di Giacomo.",
   lang: "it",
   url: "https://jackydangelo.github.io",
@@ -10,7 +10,7 @@ export default {
     { nome: "essay", url: "/essay/" },
     { nome: "guest post", url: "/guest-post/" },
     { nome: "progetti personali", url: "/progetti-personali/" },
-    { nome: "newsletter", url: "https://example.com/newsletter", esterno: true },
+    { nome: "newsletter", url: "https://giacomification.substack.com/", esterno: true },
     { nome: "about", url: "/about/" },
   ],
 };
