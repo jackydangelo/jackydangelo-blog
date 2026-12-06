@@ -12,5 +12,6 @@ export default {
     { nome: "progetti personali", url: "/progetti-personali/" },
     { nome: "newsletter", url: "https://giacomification.substack.com/", esterno: true },
     { nome: "about", url: "/about/" },
+    { nome: "cv", url:"https://jackydangelo.github.io/resume/", esterno: true},
   ],
 };
