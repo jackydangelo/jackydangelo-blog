@@ -3,7 +3,10 @@ export default {
   description: "Sito personale di Giacomo.",
   lang: "it",
   url: "https://jackydangelo.github.io",
-  github: "https://github.com/jackydangelo",
+  contatti: [
+    { nome: "GitHub", url: "https://github.com/jackydangelo" },
+    { nome: "LinkedIn", url: "https://it.linkedin.com/in/giacomo-d-angelo-57798493" },
+  ],
   menu: [
     { nome: "home", url: "/" },
     { nome: "blog", url: "/blog/" },
