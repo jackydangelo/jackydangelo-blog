@@ -34,7 +34,9 @@
     </main>
     <footer>
       <a href="{{ '/feed.xml' | url }}">RSS</a>
-      <a href="{{ site.github }}" rel="noopener">GitHub</a>
+      {%- for contatto in site.contatti %}
+      <a href="{{ contatto.url }}" rel="noopener">{{ contatto.nome }}</a>
+      {%- endfor %}
     </footer>
   </div>
 </body>
