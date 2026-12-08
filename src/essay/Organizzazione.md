@@ -1,12 +1,8 @@
 ---
 share: true
 date: 2026-08-22
-description: L’organizzazione è un superpotere
-title: Organizzazione
+title: L’organizzazione è un superpotere
 ---
-
-# L’organizzazione è un superpotere
-
 Una vita pianificata può sembrare a prima vista una vita monotona.
 
 In realtà l’organizzazione, costruita da piccole abitudini, rende liberi: tolto l’incerto, avere pieno controllo della propria vita (economica, lavorativa, affettiva) libera la mente per affrontare tutto ciò che non può essere organizzato.
