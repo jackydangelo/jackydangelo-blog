@@ -1,6 +1,6 @@
 ---
 share: true
-created: 2026-08-22
+date: 2026-08-22
 description: L’organizzazione è un superpotere
 title: Organizzazione
 ---
