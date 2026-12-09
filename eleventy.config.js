@@ -1,9 +1,15 @@
+import { InputPathToUrlTransformPlugin } from "@11ty/eleventy";
+
 const formatoData = (opzioni) => {
   const fmt = new Intl.DateTimeFormat("it-IT", { ...opzioni, timeZone: "UTC" });
   return (data) => fmt.format(new Date(data));
 };
 
 export default function (eleventyConfig) {
+  // I link a file Markdown (es. staticfeed.md, creati da Enveloppe dai wikilink)
+  // diventano gli indirizzi veri del sito (es. /staticfeed/).
+  eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
+
   // Tutte le pagine usano lo stesso layout, salvo diversa indicazione.
   eleventyConfig.addGlobalData("layout", "base.njk");
 
