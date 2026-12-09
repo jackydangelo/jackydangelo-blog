@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 
 const PREFISSO = process.env.PATH_PREFIX || "/";
@@ -5,7 +6,30 @@ const CARTELLA_INPUT = "src";
 
 // Riscrive i link Markdown a file .md (es. [x](staticfeed.md), quelli che
 // Enveloppe crea dai wikilink) negli indirizzi veri del sito, prefisso incluso.
-export function riscriviLinkMd(contenuto, percorsoNota, prefisso = PREFISSO) {
+// Elenco delle note del sito (percorsi relativi a src/, senza .md),
+// letto una volta per ogni build.
+let indiceNote = null;
+function leggiIndice() {
+  if (indiceNote) return indiceNote;
+  const voci = fs.existsSync(CARTELLA_INPUT)
+    ? fs.readdirSync(CARTELLA_INPUT, { recursive: true })
+    : [];
+  indiceNote = voci
+    .map((v) => String(v).split(path.sep).join("/"))
+    .filter((v) => v.endsWith(".md"))
+    .map((v) => v.slice(0, -3));
+  return indiceNote;
+}
+export function azzeraIndice() {
+  indiceNote = null;
+}
+
+export function riscriviLinkMd(
+  contenuto,
+  percorsoNota,
+  prefisso = PREFISSO,
+  note = leggiIndice()
+) {
   const cartellaNota = path.posix.dirname(percorsoNota.replace(/^\.\//, ""));
   return contenuto.replace(
     /\]\(([^)\s#]+?)\.md(#[^)\s]*)?(?=[)\s])/g,
@@ -20,6 +44,23 @@ export function riscriviLinkMd(contenuto, percorsoNota, prefisso = PREFISSO) {
       relativo = path.posix.normalize(relativo);
       if (!relativo.startsWith(CARTELLA_INPUT + "/")) return tutto;
       relativo = relativo.slice(CARTELLA_INPUT.length + 1);
+      // Come i wikilink di Obsidian: se il percorso esatto non esiste
+      // (nota spostata, maiuscole diverse), cerca la nota per nome.
+      if (!note.includes(relativo)) {
+        const nome = path.posix.basename(relativo).toLowerCase();
+        const trovate = note.filter(
+          (n) => path.posix.basename(n).toLowerCase() === nome
+        );
+        if (trovate.length === 1) {
+          relativo = trovate[0];
+        } else {
+          console.warn(
+            `[link-md] ${percorsoNota}: il link a "${destinazione}.md" ${
+              trovate.length ? "corrisponde a più note" : "non corrisponde a nessuna nota"
+            }`
+          );
+        }
+      }
       if (relativo === "index") relativo = "";
       else if (relativo.endsWith("/index")) relativo = relativo.slice(0, -5);
       else relativo += "/";
@@ -35,6 +76,8 @@ const formatoData = (opzioni) => {
 };
 
 export default function (eleventyConfig) {
+  eleventyConfig.on("eleventy.before", () => azzeraIndice());
+
   // Prima del rendering, i link a file .md diventano indirizzi del sito.
   eleventyConfig.addPreprocessor("link-md", "md", (data, contenuto) =>
     riscriviLinkMd(contenuto, data.page.inputPath)
