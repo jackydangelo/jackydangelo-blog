@@ -1,4 +1,33 @@
-import { InputPathToUrlTransformPlugin } from "@11ty/eleventy";
+import path from "node:path";
+
+const PREFISSO = process.env.PATH_PREFIX || "/";
+const CARTELLA_INPUT = "src";
+
+// Riscrive i link Markdown a file .md (es. [x](staticfeed.md), quelli che
+// Enveloppe crea dai wikilink) negli indirizzi veri del sito, prefisso incluso.
+export function riscriviLinkMd(contenuto, percorsoNota, prefisso = PREFISSO) {
+  const cartellaNota = path.posix.dirname(percorsoNota.replace(/^\.\//, ""));
+  return contenuto.replace(
+    /\]\(([^)\s#]+?)\.md(#[^)\s]*)?(?=[)\s])/g,
+    (tutto, destinazione, ancora = "") => {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(destinazione) || destinazione.startsWith("//")) {
+        return tutto; // link esterno
+      }
+      let relativo = decodeURIComponent(destinazione);
+      relativo = relativo.startsWith("/")
+        ? relativo.slice(1)
+        : path.posix.join(cartellaNota, relativo);
+      relativo = path.posix.normalize(relativo);
+      if (!relativo.startsWith(CARTELLA_INPUT + "/")) return tutto;
+      relativo = relativo.slice(CARTELLA_INPUT.length + 1);
+      if (relativo === "index") relativo = "";
+      else if (relativo.endsWith("/index")) relativo = relativo.slice(0, -5);
+      else relativo += "/";
+      const base = prefisso.endsWith("/") ? prefisso : prefisso + "/";
+      return "](" + base + encodeURI(relativo) + ancora;
+    }
+  );
+}
 
 const formatoData = (opzioni) => {
   const fmt = new Intl.DateTimeFormat("it-IT", { ...opzioni, timeZone: "UTC" });
@@ -6,9 +35,10 @@ const formatoData = (opzioni) => {
 };
 
 export default function (eleventyConfig) {
-  // I link a file Markdown (es. staticfeed.md, creati da Enveloppe dai wikilink)
-  // diventano gli indirizzi veri del sito (es. /staticfeed/).
-  eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
+  // Prima del rendering, i link a file .md diventano indirizzi del sito.
+  eleventyConfig.addPreprocessor("link-md", "md", (data, contenuto) =>
+    riscriviLinkMd(contenuto, data.page.inputPath)
+  );
 
   // Tutte le pagine usano lo stesso layout, salvo diversa indicazione.
   eleventyConfig.addGlobalData("layout", "base.njk");
