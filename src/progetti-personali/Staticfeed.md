@@ -9,4 +9,5 @@ Lo considero un bell’esperimento in cui ho approcciato per la prima volta al l
 
 Il caso d’uso reale è avere un sito e un codice RSS per ricevere notizie su temi per la mia newsletter, [Questa è gamification!](Questa%20%C3%A8%20gamification!.md).
 
-Link al repo: https://github.com/jackydangelo/staticfeed
+Link al repo: [link](https://github.com/jackydangelo/staticfeed)
+
