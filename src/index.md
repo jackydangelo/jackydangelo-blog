@@ -1,6 +1,8 @@
 ---
-title: Giacomo
+title: Giacomo D’Angelo
 ---
-Scrivi qui una breve presentazione: chi sei, di cosa ti occupi, cosa trovi interessante.
+Nato e cresciuto a Genova, lavoro nel settore ICT di energy companies dal 2014.
 
-Qualche [link](https://github.com/jackydangelo) nel testo, come nel sito di riferimento.
+Nella sezione [blog](blog.njk) si può leggere il mio _fiume_: idee, pensieri, sfoghi; mentre nella sezione [essay](essay.njk) il mio _giardino_: pensieri densi che riassumono in meno di 500 parole tutto ciò che studio.
+
+Benvenuti nella giungla della mia mente.
